@@ -1,0 +1,170 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #000000;
+  --surface: #1c1c1e;
+  --surface-light: #2c2c2e;
+  --text-primary: #ffffff;
+  --text-secondary: #8e8e93;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  background-color: var(--background);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Telegram Mini App specific styles */
+body {
+  --tg-theme-bg-color: #000000;
+  --tg-theme-text-color: #ffffff;
+  --tg-theme-hint-color: #8e8e93;
+  --tg-theme-link-color: #ffffff;
+  --tg-theme-button-color: #ffffff;
+  --tg-theme-button-text-color: #000000;
+  --tg-theme-secondary-bg-color: #1c1c1e;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--surface-light);
+  border-radius: 2px;
+}
+
+/* Hide scrollbar for habit tabs */
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Modal backdrop */
+.modal-backdrop {
+  background-color: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(4px);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.2s ease-out;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.3s ease-out;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.2s ease-out;
+}
+
+/* Heatmap cell transition */
+.heatmap-cell {
+  transition: all 0.15s ease;
+}
+
+.heatmap-cell:hover {
+  transform: scale(1.1);
+}
+
+.heatmap-cell.dimmed {
+  opacity: 0.2;
+}
+
+.heatmap-cell.highlighted {
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.5);
+}
+
+/* Button styles */
+.btn-primary {
+  @apply bg-white text-black font-medium py-3 px-6 rounded-full transition-all;
+}
+
+.btn-primary:hover {
+  @apply bg-gray-200;
+}
+
+.btn-primary:active {
+  @apply scale-95;
+}
+
+.btn-secondary {
+  @apply bg-surface text-white font-medium py-2 px-4 rounded-full transition-all;
+}
+
+.btn-secondary:hover {
+  @apply bg-surface-light;
+}
+
+/* Input styles */
+.input-dark {
+  @apply bg-surface border-none text-white placeholder-text-secondary rounded-xl px-4 py-3 w-full focus:outline-none focus:ring-2 focus:ring-white/20;
+}
+
+/* Tab styles */
+.tab {
+  @apply px-4 py-2 rounded-full text-sm font-medium transition-all whitespace-nowrap;
+}
+
+.tab-active {
+  @apply bg-white text-black;
+}
+
+.tab-inactive {
+  @apply bg-surface text-white;
+}
